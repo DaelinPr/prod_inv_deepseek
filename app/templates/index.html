@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Главная страница</h1>
+
+<div class="d-flex justify-content-end mb-3">
+    <div class="btn-group">
+        <a href="{{ url_for('main.export_equipment') }}" class="btn btn-success">📊 Экспорт оборудования</a>
+        <a href="{{ url_for('main.export_rooms') }}" class="btn btn-success">📊 Экспорт кабинетов</a>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-4">
+        <div class="card text-white bg-primary mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Кабинеты</h5>
+                <p class="card-text display-4">{{ total_rooms }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Всё оборудование</h5>
+                <p class="card-text display-4">{{ total_equipment }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-danger mb-3">
+            <div class="card-body">
+                <h5 class="card-title">В ремонте</h5>
+                <p class="card-text display-4">{{ broken_equipment }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

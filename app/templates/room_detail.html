@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Кабинет: {{ room.number }}</h1>
+<p><strong>Название:</strong> {{ room.name }}</p>
+<p><strong>Ответственный:</strong> {{ room.teacher or 'Не указан' }}</p>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+<div class="d-flex gap-2 mb-3">
+    <a href="{{ url_for('main.room_list') }}" class="btn btn-secondary">← Назад к списку</a>
+    <a href="{{ url_for('main.edit_room', room_id=room.id) }}" class="btn btn-warning">Редактировать кабинет</a>
+    <form action="{{ url_for('main.delete_room', room_id=room.id) }}" method="POST">
+        <button type="submit" class="btn btn-danger"
+                onclick="return confirm('Вы уверены? Будут удалены ВСЕ данные кабинета и всё оборудование в нём!')">
+            Удалить кабинет
+        </button>
+    </form>
+</div>
+
+<h3>Оборудование в этом кабинете</h3>
+{% if room.equipment %}
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Название</th>
+            <th>Модель</th>
+            <th>Инв. номер</th>
+            <th>Статус</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in room.equipment %}
+        <tr>
+            <td>{{ item.name }}</td>
+            <td>{{ item.model or '-' }}</td>
+            <td>{{ item.inventory_number }}</td>
+            <td>
+                <span class="badge bg-{% if item.status == 'Работает' %}success{% elif item.status == 'В ремонте' %}warning{% else %}danger{% endif %}">
+                    {{ item.status }}
+                </span>
+            </td>
+            <td>
+                <div class="btn-group" role="group">
+                    <a href="{{ url_for('main.edit_equipment', equipment_id=item.id) }}" class="btn btn-sm btn-warning">Редакт.</a>
+                    <form action="{{ url_for('main.delete_equipment', equipment_id=item.id) }}" method="POST" style="display: inline;">
+                        <button type="submit" class="btn btn-sm btn-danger"
+                                onclick="return confirm('Удалить оборудование \"{{ item.name }}\"?')">
+                            Удалить
+                        </button>
+                    </form>
+                </div>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="alert alert-info">В этом кабинете нет оборудования.</div>
+{% endif %}
+{% endblock %}

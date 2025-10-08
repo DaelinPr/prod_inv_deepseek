@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Добавить новое оборудование</h1>
+<form method="POST">
+    <div class="mb-3">
+        <label for="name" class="form-label">Название оборудования</label>
+        <input type="text" class="form-control" id="name" name="name" required>
+    </div>
+    <div class="mb-3">
+        <label for="model" class="form-label">Модель</label>
+        <input type="text" class="form-control" id="model" name="model">
+    </div>
+    <div class="mb-3">
+        <label for="inventory_number" class="form-label">Инвентарный номер</label>
+        <input type="text" class="form-control" id="inventory_number" name="inventory_number" required>
+    </div>
+    <div class="mb-3">
+        <label for="serial_number" class="form-label">Серийный номер</label>
+        <input type="text" class="form-control" id="serial_number" name="serial_number">
+    </div>
+    <div class="mb-3">
+        <label for="status" class="form-label">Статус</label>
+        <select class="form-select" id="status" name="status">
+            <option value="Работает" selected>Работает</option>
+            <option value="В ремонте">В ремонте</option>
+            <option value="Списан">Списан</option>
+        </select>
+    </div>
+    <div class="mb-3">
+        <label for="room_id" class="form-label">Кабинет</label>
+        <select class="form-select" id="room_id" name="room_id" required>
+            <option value="">Выберите кабинет...</option>
+            {% for room in rooms %}
+            <option value="{{ room.id }}">{{ room.number }} - {{ room.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Добавить оборудование</button>
+    <a href="{{ url_for('main.equipment_list') }}" class="btn btn-secondary">Отмена</a>
+</form>
+{% endblock %}

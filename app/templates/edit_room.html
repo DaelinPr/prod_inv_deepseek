@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <h1>Редактировать кабинет</h1>
+
+        <form method="POST">
+            <div class="mb-3">
+                <label for="number" class="form-label">Номер кабинета *</label>
+                <input type="text" class="form-control" id="number" name="number" value="{{ room.number }}" required>
+            </div>
+            <div class="mb-3">
+                <label for="name" class="form-label">Название кабинета *</label>
+                <input type="text" class="form-control" id="name" name="name" value="{{ room.name }}" required>
+            </div>
+            <div class="mb-3">
+                <label for="teacher" class="form-label">Ответственный учитель</label>
+                <input type="text" class="form-control" id="teacher" name="teacher" value="{{ room.teacher }}">
+            </div>
+            <button type="submit" class="btn btn-primary">Сохранить изменения</button>
+            <a href="{{ url_for('main.room_detail', room_id=room.id) }}" class="btn btn-secondary">Отмена</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
